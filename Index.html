@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Core Assure Engineering — Instrumentation, Control &amp; OT Engineering</title>
+<meta name="description" content="Independent design, approval, appraisal and assurance across instrumentation, control systems, hazardous areas and operational technology for UK critical national infrastructure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1C3A6B;
+    --navy-deep: #0F2242;
+    --red: #C0392B;
+    --red-deep: #9C2E20;
+    --grey: #4A4A4A;
+    --grey-light: #7A7A76;
+    --paper: #FAFAF7;
+    --paper-dim: #F1EFE7;
+    --line: #DEDBCF;
+    --line-dark: rgba(255,255,255,0.14);
+    --ink: #14181F;
+    --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --max: 1180px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px) { .wrap { padding: 0 20px; } }
+
+  /* ---------- Eyebrow label (no "REF" wording — small red dash + text) ---------- */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--red); font-weight: 500;
+  }
+  .eyebrow::before {
+    content: ''; width: 16px; height: 1px; background: var(--red);
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,250,247,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 32px;
+    max-width: var(--max); margin: 0 auto;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-text {
+    font-size: 15px; font-weight: 700; color: var(--navy); letter-spacing: 0.2px;
+  }
+  nav.primary-nav { display: flex; align-items: center; gap: 32px; }
+  nav.primary-nav a {
+    font-size: 13px; text-decoration: none; color: var(--grey); font-weight: 500;
+    letter-spacing: 0.2px;
+    transition: color 0.15s ease;
+  }
+  nav.primary-nav a:hover { color: var(--navy); }
+  .header-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--navy); color: #fff !important;
+    padding: 9px 18px; font-size: 13px; font-weight: 600;
+    text-decoration: none; letter-spacing: 0.2px;
+    border-radius: 2px;
+    transition: background 0.15s ease;
+  }
+  .header-cta:hover { background: var(--navy-deep); }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+  .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--navy); margin: 4px 0; }
+
+  @media (max-width: 860px) {
+    nav.primary-nav { display: none; }
+    .nav-toggle { display: block; }
+    .header-cta { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 88px 0 64px; position: relative; overflow: hidden; }
+  .hero-inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+  @media (max-width: 940px) { .hero-inner { grid-template-columns: 1fr; } }
+
+  .hero-eyebrow { margin-bottom: 22px; }
+  h1.hero-title {
+    font-size: clamp(34px, 4.4vw, 54px);
+    font-weight: 800; color: var(--navy);
+    letter-spacing: -0.5px; line-height: 1.08;
+    margin-bottom: 22px;
+  }
+  h1.hero-title em { font-style: normal; color: var(--red); }
+  .hero-sub { font-size: 17px; color: var(--grey); max-width: 520px; margin-bottom: 28px; }
+  .discipline-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 34px; }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    padding: 7px 12px; border: 1px solid var(--line);
+    background: #fff; color: var(--navy); border-radius: 2px;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--navy); color: #fff; text-decoration: none;
+    padding: 13px 24px; font-size: 14px; font-weight: 600;
+    border-radius: 2px; display: inline-block;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .btn-primary:hover { background: var(--navy-deep); transform: translateY(-1px); }
+  .btn-secondary {
+    color: var(--navy); text-decoration: none; border: 1px solid var(--line);
+    padding: 13px 24px; font-size: 14px; font-weight: 600;
+    border-radius: 2px; display: inline-block; background: #fff;
+    transition: border-color 0.15s ease;
+  }
+  .btn-secondary:hover { border-color: var(--navy); }
+
+  .hero-inner { position: relative; z-index: 1; }
+
+  /* Signal trace illustration (hero) */
+  .trace-wrap { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 2px; padding: 28px; }
+  .trace-label {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--grey-light); margin-bottom: 14px;
+    display: flex; justify-content: space-between;
+  }
+  .trace-svg { width: 100%; height: auto; }
+  .trace-path {
+    fill: none; stroke: var(--navy); stroke-width: 2;
+    stroke-dasharray: 1000; stroke-dashoffset: 1000;
+    animation: draw 2.4s ease forwards 0.3s;
+  }
+  .trace-path-accent {
+    fill: none; stroke: var(--red); stroke-width: 2;
+    stroke-dasharray: 300; stroke-dashoffset: 300;
+    animation: draw 1.2s ease forwards 1.6s;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .trace-caption { margin-top: 14px; font-size: 12px; color: var(--grey-light); font-family: var(--font-mono); display: flex; justify-content: space-between; }
+
+  /* ---------- Section scaffolding ---------- */
+  section { padding: 88px 0; border-top: 1px solid var(--line); }
+  .section-head { margin-bottom: 44px; max-width: 700px; }
+  .section-head .eyebrow { margin-bottom: 14px; }
+  .section-head h2 {
+    font-size: clamp(26px, 3vw, 36px); font-weight: 800; color: var(--navy);
+    letter-spacing: -0.3px; line-height: 1.2; margin-bottom: 14px;
+  }
+  .section-head p { font-size: 15.5px; color: var(--grey); }
+
+  /* ---------- Four pillars ---------- */
+  .pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  @media (max-width: 860px) { .pillar-grid { grid-template-columns: repeat(2, 1fr); } }
+  .pillar-cell { background: #fff; padding: 28px 24px; }
+  .pillar-num { font-family: var(--font-mono); font-size: 11px; color: var(--red); margin-bottom: 12px; }
+  .pillar-cell h3 { font-size: 16px; color: var(--navy); margin-bottom: 12px; font-weight: 700; line-height: 1.3; }
+  .pillar-cell p { font-size: 12.5px; color: var(--grey); line-height: 1.55; }
+  .pillar-conclusion {
+    background: var(--navy); color: #fff; padding: 26px 22px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: 14px; font-weight: 600; line-height: 1.5;
+  }
+  @media (max-width: 860px) { .pillar-conclusion { grid-column: span 2; } }
+
+  /* ---------- CORE chip diagram (signature motif) ---------- */
+  .core-diagram-wrap { margin-bottom: 8px; }
+  .core-diagram-wrap svg { width: 100%; height: auto; }
+  .core-node-label { font-family: var(--font-mono); font-size: 13px; font-weight: 500; fill: var(--ink); }
+  .core-node-index { font-family: var(--font-mono); font-size: 11px; font-weight: 600; fill: var(--red); }
+  .core-trace { fill: none; stroke: var(--line); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .core-trace-lit { fill: none; stroke: var(--navy); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round;
+    stroke-dasharray: 6 5000; stroke-dashoffset: 0; animation: pulse-trace 3.2s linear infinite; }
+  @keyframes pulse-trace { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -900; } }
+  @media (prefers-reduced-motion: reduce) { .core-trace-lit { animation: none; stroke-dasharray: none; } }
+  .core-node-dot { fill: var(--paper); stroke: var(--navy); stroke-width: 2; }
+  .core-node-dot-end { fill: var(--navy); }
+
+  /* ---------- Loop stages ---------- */
+  .loop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; }
+  @media (max-width: 860px) { .loop-grid { grid-template-columns: 1fr; } }
+  .loop-stage h3 { font-size: 17px; color: var(--navy); margin-bottom: 10px; font-weight: 700; }
+  .loop-stage .loop-tag {
+    font-family: var(--font-mono); font-size: 10px; color: var(--red); letter-spacing: 1px;
+    margin-bottom: 6px; display: block;
+  }
+  .loop-stage p.desc { font-size: 13.5px; color: var(--grey); margin-bottom: 14px; }
+  .loop-stage ul { list-style: none; }
+  .loop-stage li { font-size: 12.5px; color: var(--grey); padding-left: 14px; position: relative; margin-bottom: 7px; }
+  .loop-stage li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; background: var(--red); }
+  .loop-badges { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge-sm { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.5px; color: var(--grey-light); border: 1px solid var(--line); padding: 3px 7px; }
+
+  /* ---------- Catalogue: pillar group headers + chapters ---------- */
+  .pillar-group-head {
+    display: flex; align-items: baseline; gap: 14px; margin: 56px 0 8px;
+    padding-bottom: 12px; border-bottom: 2px solid var(--navy);
+  }
+  .pillar-group-head:first-of-type { margin-top: 0; }
+  .pillar-group-num {
+    font-family: var(--font-mono); font-size: 12px; color: #fff; background: var(--navy);
+    padding: 3px 9px; letter-spacing: 1px;
+  }
+  .pillar-group-head h3 { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); font-weight: 700; }
+
+  .chapter { display: grid; grid-template-columns: 200px 1fr; gap: 36px; padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .chapter:last-child { border-bottom: none; }
+  @media (max-width: 780px) { .chapter { grid-template-columns: 1fr; gap: 16px; } }
+  .chapter-meta { position: sticky; top: 90px; align-self: start; }
+  .chapter-num { font-family: var(--font-mono); font-size: 34px; color: var(--line); font-weight: 600; line-height: 1; }
+  .chapter-flag {
+    display: inline-block; margin-top: 10px; font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--red); border-left: 2px solid var(--red); padding-left: 8px;
+  }
+  .chapter-body h3 { font-size: 21px; color: var(--navy); font-weight: 800; margin-bottom: 10px; }
+  .chapter-body > p.lede { font-size: 14.5px; color: var(--grey); margin-bottom: 26px; max-width: 640px; }
+  .subgroup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 26px; }
+  .subgroup h4 { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .subgroup ul { list-style: none; }
+  .subgroup li { font-size: 13px; color: var(--grey); padding-left: 13px; position: relative; margin-bottom: 7px; line-height: 1.45; }
+  .subgroup li::before { content: ''; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; background: var(--navy); }
+  .chapter-badges { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* ---------- Standards marquee ---------- */
+  .marquee-band { background: var(--navy-deep); color: #fff; padding: 28px 0; overflow: hidden; border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+  .marquee-track { display: flex; gap: 40px; white-space: nowrap; animation: scroll-marquee 32s linear infinite; width: max-content; }
+  @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+  @keyframes scroll-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-item { font-family: var(--font-mono); font-size: 13px; letter-spacing: 1px; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 40px; }
+  .marquee-item::after { content: '·'; color: var(--red); }
+
+  /* ---------- Why us ---------- */
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  @media (max-width: 860px) { .why-grid { grid-template-columns: 1fr; } }
+  .why-cell { background: #fff; padding: 30px 26px; }
+  .why-num { font-family: var(--font-mono); font-size: 11px; color: var(--red); margin-bottom: 12px; }
+  .why-cell h3 { font-size: 16px; color: var(--navy); margin-bottom: 10px; font-weight: 700; }
+  .why-cell p { font-size: 13px; color: var(--grey); line-height: 1.55; }
+
+  /* ---------- Contact ---------- */
+  #contact { position: relative; overflow: hidden; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; position: relative; z-index: 1; }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+  /* Globe graphic — decorative corner accent, kept clear of the readable
+     text column rather than crossing behind it */
+  .contact-globe {
+    position: absolute; top: -60px; left: -140px; width: 340px; height: 340px;
+    z-index: 0; pointer-events: none; opacity: 0.4;
+  }
+  .contact-globe svg { width: 100%; height: 100%; }
+  @media (max-width: 860px) { .contact-globe { opacity: 0.25; left: -170px; top: -60px; } }
+  @media (max-width: 640px) { .contact-globe { display: none; } }
+  .contact-info h2 { font-size: 28px; color: var(--navy); font-weight: 800; margin-bottom: 16px; letter-spacing: -0.3px; }
+  .contact-info p { font-size: 14.5px; color: var(--grey); margin-bottom: 24px; max-width: 380px; }
+  .contact-detail { margin-bottom: 16px; }
+  .contact-detail .k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--grey-light); display: block; margin-bottom: 3px; }
+  .contact-detail a { color: var(--navy); text-decoration: none; font-weight: 600; font-size: 14.5px; }
+  .contact-detail a:hover { color: var(--red); }
+
+  form.enquiry { background: #fff; border: 1px solid var(--line); padding: 32px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--grey-light); margin-bottom: 6px; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 2px;
+    font-family: var(--font-body); font-size: 14px; color: var(--ink); background: var(--paper);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--navy); outline-offset: 1px; border-color: var(--navy); }
+  .field textarea { resize: vertical; min-height: 90px; }
+  .form-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; flex-wrap: wrap; gap: 12px; }
+  .form-note { font-size: 11.5px; color: var(--grey-light); }
+  button.submit-btn {
+    background: var(--navy); color: #fff; border: none; padding: 13px 26px;
+    font-size: 14px; font-weight: 600; border-radius: 2px; cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  button.submit-btn:hover { background: var(--navy-deep); }
+  button.submit-btn:disabled { opacity: 0.6; cursor: wait; }
+  .form-status { margin-top: 14px; font-size: 13px; display: none; }
+  .form-status.ok { color: #4A7A5C; display: block; }
+  .form-status.err { color: var(--red); display: block; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--navy-deep); color: rgba(255,255,255,0.7); padding: 44px 0 28px; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px; }
+  .footer-brand { display: flex; align-items: center; gap: 10px; }
+  .footer-brand span { color: #fff; font-weight: 700; font-size: 14px; }
+  .footer-doc-block { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.5px; display: grid; grid-template-columns: repeat(3, auto); gap: 24px; color: rgba(255,255,255,0.5); }
+  .footer-doc-block strong { display: block; color: rgba(255,255,255,0.85); margin-bottom: 3px; font-weight: 500; }
+  .footer-bottom { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line-dark); display: flex; justify-content: space-between; font-size: 11.5px; color: rgba(255,255,255,0.45); flex-wrap: wrap; gap: 10px; }
+
+  /* ---------- Reveal on scroll (visible by default — see note in JS) ---------- */
+  .reveal { opacity: 1; transform: none; }
+  .reveal.pending { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.pending.visible { opacity: 1; transform: none; }
+
+  /* ---------- Mobile nav drawer ---------- */
+  .mobile-drawer { position: fixed; inset: 0; background: var(--navy); z-index: 200; display: none; flex-direction: column; padding: 24px 28px; transform: translateX(100%); transition: transform 0.25s ease; }
+  .mobile-drawer.open { display: flex; transform: translateX(0); }
+  .mobile-drawer a { color: #fff; text-decoration: none; font-size: 20px; font-weight: 700; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .drawer-close { align-self: flex-end; background: none; border: none; color: #fff; font-size: 26px; cursor: pointer; margin-bottom: 20px; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 400 480" width="34" height="41" aria-hidden="true">
+        <path d="M 40 40 L 192 40 L 200 56 L 208 40 L 360 40 Q 362 70 360 110 L 360 280 Q 360 360 310 410 Q 260 450 200 462 Q 140 450 90 410 Q 40 360 40 280 L 40 110 Q 38 70 40 40 Z" fill="#1C3A6B"/>
+        <path d="M 60 58 L 188 58 L 200 82 L 212 58 L 340 58 Q 342 84 340 116 L 340 278 Q 340 348 296 392 Q 250 428 200 440 Q 150 428 104 392 Q 60 348 60 278 L 60 116 Q 58 84 60 58 Z" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+        <text x="200" y="240" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="120" letter-spacing="2" text-anchor="middle" fill="#FFFFFF">CA</text>
+        <rect x="82" y="266" width="236" height="50" fill="#C0392B"/>
+        <text x="200" y="301" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="28" letter-spacing="3" text-anchor="middle" fill="#FFFFFF">ENGINEERING</text>
+      </svg>
+      <span class="brand-text">CORE ASSURE ENGINEERING</span>
+    </a>
+    <nav class="primary-nav">
+      <a href="#pillars">Pillars</a>
+      <a href="#loop">Approach</a>
+      <a href="#services">Services</a>
+      <a href="#why">Why us</a>
+      <a href="#contact" class="header-cta">Start a conversation</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+  <a href="#pillars">Pillars</a>
+  <a href="#loop">Approach</a>
+  <a href="#services">Services</a>
+  <a href="#why">Why us</a>
+  <a href="#contact">Start a conversation</a>
+</div>
+
+<div id="top"></div>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none; padding-top:88px;">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow hero-eyebrow">ASSURANCE AT THE CORE</div>
+      <h1 class="hero-title">Instrumentation, control and OT engineering — <em>designed, approved and appraised</em> by the same hand.</h1>
+      <p class="hero-sub">Independent design, approval and appraisal for the instrumentation, control and operational technology systems that keep UK gas, water and electricity infrastructure running — standards-aligned, independent, lifecycle-capable.</p>
+      <div class="discipline-chips">
+        <span class="chip">Instrumentation</span>
+        <span class="chip">Control Systems</span>
+        <span class="chip">Hazardous Area Engineering</span>
+        <span class="chip">Functional Safety</span>
+        <span class="chip">Operational Technology</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Start a conversation</a>
+        <a href="#services" class="btn-secondary">See the full catalogue</a>
+      </div>
+    </div>
+    <div class="trace-wrap">
+      <div class="trace-label"><span>SIG-001 · TELEMETRY TRACE</span><span>LIVE</span></div>
+      <svg class="trace-svg" viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="40" x2="420" y2="40" stroke="#DEDBCF" stroke-width="1"/>
+        <line x1="0" y1="100" x2="420" y2="100" stroke="#DEDBCF" stroke-width="1"/>
+        <line x1="0" y1="160" x2="420" y2="160" stroke="#DEDBCF" stroke-width="1"/>
+        <path class="trace-path" d="M0,100 L40,100 L55,40 L70,160 L90,100 L140,100 L155,70 L175,130 L195,100 L260,100 L275,55 L290,145 L305,100 L340,100 L355,75 L370,125 L385,100 L420,100"/>
+        <path class="trace-path-accent" d="M260,100 L275,55 L290,145 L305,100"/>
+        <circle cx="290" cy="145" r="4" fill="#C0392B"/>
+      </svg>
+      <div class="trace-caption"><span>0.0s</span><span>TELEMETRY UPGRADE · MANAGEMENT OF CHANGE</span><span>2.4s</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUR PILLARS -->
+<section id="pillars">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">FOUR PILLARS, ONE COMPANY</div>
+      <h2>One accountable partner, built on four connected pillars.</h2>
+      <p>Asset owners are usually told to assemble their own supply chain — a design house, a cyber consultancy, an integrator, an assurance provider — and hope they talk to each other. Core Assure holds all four under one roof, so nothing is lost in the handover between specialists.</p>
+    </div>
+    <div class="pillar-grid reveal">
+      <div class="pillar-cell">
+        <div class="pillar-num">01</div>
+        <h3>Design</h3>
+        <p>Ground-up instrumentation, control and telemetry design for the systems that keep critical infrastructure running.</p>
+      </div>
+      <div class="pillar-cell">
+        <div class="pillar-num">02</div>
+        <h3>Approval &amp; Appraisal</h3>
+        <p>Independent, standards-aligned review and sign-off of instrumentation, control and OT system designs.</p>
+      </div>
+      <div class="pillar-cell">
+        <div class="pillar-num">03</div>
+        <h3>Technology Solutions</h3>
+        <p>Identifying and selecting the right technologies to mitigate risk and meet compliance — evidence-based, not sales-led.</p>
+      </div>
+      <div class="pillar-cell">
+        <div class="pillar-num">04</div>
+        <h3>Integration &amp; Assurance</h3>
+        <p>Build, commissioning and ongoing assurance so systems stay compliant and secure for the life of the asset.</p>
+      </div>
+      <div class="pillar-conclusion">Four pillars, one accountable partner —<br>not four different firms to coordinate.</div>
+    </div>
+  </div>
+</section>
+
+<!-- THE LOOP -->
+<section id="loop">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">THE LOOP</div>
+      <h2>Design. Approve &amp; Appraise. Integrate. Assure.</h2>
+      <p>A closed loop that starts with core instrumentation and control engineering and carries security through every stage — not bolted on at the end.</p>
+    </div>
+
+    <!-- CORE chip diagram: four pillars feeding the centre -->
+    <div class="core-diagram-wrap reveal">
+      <svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing Design, Approve and Appraise, Integrate, and Assure feeding into a central Core Assure processing block">
+        <!-- traces (background, static) -->
+        <path class="core-trace" d="M100,80 L100,140 L400,140 L400,205"/>
+        <path class="core-trace" d="M800,80 L800,150 L500,150 L500,205"/>
+        <path class="core-trace" d="M800,420 L800,340 L500,340 L500,275"/>
+        <path class="core-trace" d="M250,420 L250,360 L400,360 L400,275"/>
+        <!-- traces (animated pulse overlay) -->
+        <path class="core-trace-lit" d="M100,80 L100,140 L400,140 L400,205"/>
+        <path class="core-trace-lit" d="M800,80 L800,150 L500,150 L500,205"/>
+        <path class="core-trace-lit" d="M800,420 L800,340 L500,340 L500,275"/>
+        <path class="core-trace-lit" d="M250,420 L250,360 L400,360 L400,275"/>
+
+        <!-- node start dots -->
+        <circle class="core-node-dot" cx="100" cy="80" r="5"/>
+        <circle class="core-node-dot" cx="800" cy="80" r="5"/>
+        <circle class="core-node-dot" cx="800" cy="420" r="5"/>
+        <circle class="core-node-dot" cx="250" cy="420" r="5"/>
+        <!-- bend dots -->
+        <circle class="core-node-dot-end" cx="400" cy="140" r="3"/>
+        <circle class="core-node-dot-end" cx="500" cy="150" r="3"/>
+        <circle class="core-node-dot-end" cx="500" cy="340" r="3"/>
+        <circle class="core-node-dot-end" cx="400" cy="360" r="3"/>
+
+        <!-- labels -->
+        <text x="100" y="62" class="core-node-index" text-anchor="start">01</text>
+        <text x="100" y="108" class="core-node-label" text-anchor="start">Design</text>
+
+        <text x="800" y="62" class="core-node-index" text-anchor="end">02</text>
+        <text x="800" y="108" class="core-node-label" text-anchor="end">Approve &amp; Appraise</text>
+
+        <text x="800" y="450" class="core-node-index" text-anchor="end">03</text>
+        <text x="800" y="410" class="core-node-label" text-anchor="end">Integrate</text>
+
+        <text x="250" y="450" class="core-node-index" text-anchor="middle">04</text>
+        <text x="250" y="410" class="core-node-label" text-anchor="middle">Assure</text>
+
+        <!-- CORE chip -->
+        <g>
+          <rect x="393" y="198" width="14" height="14" fill="var(--line)"/>
+          <rect x="493" y="198" width="14" height="14" fill="var(--line)"/>
+          <rect x="393" y="268" width="14" height="14" fill="var(--line)"/>
+          <rect x="493" y="268" width="14" height="14" fill="var(--line)"/>
+          <rect x="400" y="205" width="100" height="70" rx="6" fill="#0F2242"/>
+          <rect x="400" y="205" width="100" height="70" rx="6" fill="none" stroke="#1C3A6B" stroke-width="1"/>
+          <text x="450" y="246" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="600" letter-spacing="2" fill="#FFFFFF">CORE</text>
+          <rect x="418" y="252" width="64" height="4" fill="#C0392B"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="loop-grid reveal">
+      <div class="loop-stage">
+        <span class="loop-tag">01</span>
+        <h3>Design</h3>
+        <p class="desc">Control system and instrumentation design, with security embedded from the earliest stages.</p>
+        <ul>
+          <li>I/O schedules, telemetry, data loggers, SCADA/RTU</li>
+          <li>Hazardous area engineering</li>
+          <li>OT network segmentation and DMZ design</li>
+        </ul>
+        <div class="loop-badges"><span class="badge-sm">IEC 61508/61511</span><span class="badge-sm">DSEAR</span><span class="badge-sm">ATEX/IECEx</span></div>
+      </div>
+      <div class="loop-stage">
+        <span class="loop-tag">02</span>
+        <h3>Approve &amp; Appraise</h3>
+        <p class="desc">Independent review and sign-off of instrumentation, control and OT system designs against the standards that matter.</p>
+        <ul>
+          <li>Design challenge and validation</li>
+          <li>Risk-based recommendations</li>
+          <li>Architecture robustness assessment</li>
+        </ul>
+        <div class="loop-badges"><span class="badge-sm">IEC 62443</span><span class="badge-sm">IEC 61511</span><span class="badge-sm">CAF</span></div>
+      </div>
+      <div class="loop-stage">
+        <span class="loop-tag">03</span>
+        <h3>Integrate</h3>
+        <p class="desc">Approved designs turned into operational systems, with evidence captured at every step.</p>
+        <ul>
+          <li>Build, configuration and commissioning</li>
+          <li>Factory Acceptance Testing (FAT)</li>
+          <li>Site Acceptance Testing (SAT)</li>
+        </ul>
+        <div class="loop-badges"><span class="badge-sm">FAT</span><span class="badge-sm">SAT</span><span class="badge-sm">Evidence packs</span></div>
+      </div>
+      <div class="loop-stage">
+        <span class="loop-tag">04</span>
+        <h3>Assure</h3>
+        <p class="desc">Ongoing assurance so systems stay compliant, secure and aligned with evolving threats.</p>
+        <ul>
+          <li>Periodic posture reviews</li>
+          <li>Architecture drift detection</li>
+          <li>Roadmap and lifecycle alignment</li>
+        </ul>
+        <div class="loop-badges"><span class="badge-sm">Lifecycle</span><span class="badge-sm">Continuous</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE CATALOGUE -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">FULL SERVICE CATALOGUE</div>
+      <h2>Seven chapters across four pillars.</h2>
+      <p>Most firms deliver one pillar. A few deliver two. Core Assure delivers all four — instrumentation design through to ongoing assurance.</p>
+    </div>
+
+    <div class="pillar-group-head reveal"><span class="pillar-group-num">PILLAR 01</span><h3>Design</h3></div>
+    <div class="chapter reveal">
+      <div class="chapter-meta">
+        <div class="chapter-num">01</div>
+        <span class="chapter-flag">Core discipline</span>
+      </div>
+      <div class="chapter-body">
+        <h3>Instrumentation &amp; Controls Design</h3>
+        <p class="lede">Ground-up design for the instrumentation, control and telemetry systems that keep gas, water and electricity flowing.</p>
+        <div class="subgroup-grid">
+          <div class="subgroup">
+            <h4>Design pack production</h4>
+            <ul>
+              <li>Data logger, RTU and telemetry replacement design</li>
+              <li>I/O schedules and control philosophy</li>
+              <li>Load statements and power budget calculations</li>
+              <li>Designer instrument risk registers</li>
+              <li>Compliant with utility Competent Design Authority schemes</li>
+            </ul>
+          </div>
+          <div class="subgroup">
+            <h4>Hazardous area engineering</h4>
+            <ul>
+              <li>DSEAR risk assessment</li>
+              <li>ATEX / IECEx equipment selection</li>
+              <li>Intrinsically safe (IS) circuit calculations</li>
+              <li>Compex-certified installation documentation</li>
+            </ul>
+          </div>
+          <div class="subgroup">
+            <h4>Functional safety</h4>
+            <ul>
+              <li>SIL determination and verification</li>
+              <li>Safety instrumented function design</li>
+              <li>Functional safety management planning</li>
+            </ul>
+          </div>
+        </div>
+        <div class="chapter-badges"><span class="badge-sm">DSEAR</span><span class="badge-sm">ATEX/IECEx</span><span class="badge-sm">Compex</span><span class="badge-sm">IEC 61508/61511</span></div>
+      </div>
+    </div>
+
+    <div class="pillar-group-head reveal"><span class="pillar-group-num">PILLAR 02</span><h3>Approval &amp; Appraisal</h3></div>
+    <div class="chapter reveal">
+      <div class="chapter-meta"><div class="chapter-num">02</div></div>
+      <div class="chapter-body">
+        <h3>Independent Engineering Appraisal &amp; Approval</h3>
+        <p class="lede">Independent, standards-aligned review of instrumentation, control and operational technology systems.</p>
+        <div class="subgroup-grid">
+          <div class="subgroup">
+            <h4>Design appraisal &amp; review</h4>
+            <ul>
+              <li>Review of ICSS / PLC / SCADA designs</li>
+              <li>Design pack appraisal for utility management of change and design authority processes</li>
+              <li>Independent design challenge and validation</li>
+              <li>Safety and security interaction analysis</li>
+            </ul>
+          </div>
+          <div class="subgroup">
+            <h4>OT / ICS risk assessment</h4>
+            <ul>
+              <li>OT-specific threat modelling</li>
+              <li>Asset criticality assessment</li>
+              <li>Security posture scoring and prioritisation</li>
+            </ul>
+          </div>
+          <div class="subgroup">
+            <h4>Compliance &amp; assurance</h4>
+            <ul>
+              <li>CAF readiness assessments</li>
+              <li>Network and information systems (OT) compliance support</li>
+              <li>IEC 62443 maturity assessments</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar-group-head reveal"><span class="pillar-group-num">PILLAR 03</span><h3>Technology Solutions</h3></div>
+    <div class="chapter reveal">
+      <div class="chapter-meta"><div class="chapter-num">03</div></div>
+      <div class="chapter-body">
+        <h3>Secure-by-Design Engineering</h3>
+        <p class="lede">Security embedded into the earliest stages of engineering design.</p>
+        <div class="subgroup-grid">
+          <div class="subgroup">
+            <h4>Secure architecture</h4>
+            <ul>
+              <li>OT network segmentation</li>
+              <li>DMZ and perimeter design</li>
+              <li>Secure remote access architecture</li>
+            </ul>
+          </div>
+          <div class="subgroup">
+            <h4>Security tooling design</h4>
+            <ul>
+              <li>OT IDS / IPS architecture</li>
+              <li>Asset discovery and inventory tooling</li>
+              <li>Log ingestion and telemetry strategy</li>
+            </ul>
+          </div>
+          <div class="subgroup">
+            <h4>Modernisation</h4>
+            <ul>
+              <li>Secure migration for legacy systems</li>
+              <li>Brownfield / greenfield integration</li>
+              <li>Lifecycle and obsolescence planning</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="chapter reveal">
+      <div class="chapter-meta"><div class="chapter-num">04</div></div>
+      <div class="chapter-body">
+        <h3>Technology Identification &amp; Selection</h3>
+        <p class="lede">Independent identification and selection of the right technologies to mitigate risk and meet compliance for the estate at hand.</p>
+        <div class="subgroup-grid">
+          <div class="subgroup">
+            <h4>Evaluation</h4>
+            <ul>
+              <li>IDS / IPS platforms</li>
+              <li>Passive asset discovery tools</li>
+              <li>OT-aware firewalls</li>
+            </ul>
+          </div>
+          <div class="subgroup">
+            <h4>Technology comparison</h4>
+            <ul>
+              <li>Technical capability scoring</li>
+              <li>Integration feasibility</li>
+              <li>Cost / benefit analysis</li>
+            </ul>
+          </div>
+          <div class="subgroup">
+            <h4>Pilot support</h4>
+            <ul>
+              <li>Pilot design and test criteria</li>
+              <li>Evaluation reporting</li>
+              <li>Operational acceptance support</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar-group-head reveal"><span class="pillar-group-num">PILLAR 04</span><h3>Integration &amp; Assurance</h3></div>
+    <div class="chapter reveal">
+      <div class="chapter-meta"><div class="chapter-num">05</div></div>
+      <div class="chapter-body">
+        <h3>System Integration &amp; Build</h3>
+        <p class="lede">Approved designs turned into operational systems, with evidence captured at every step.</p>
+        <div class="subgroup-grid">
+          <div class="subgroup">
+            <h4>Build</h4>
+            <ul>
+              <li>Hardware build and configuration</li>
+              <li>Network and security configuration</li>
+              <li>Integration with existing control systems</li>
+            </ul>
+          </div>
+          <div class="subgroup">
+            <h4>FAT</h4>
+            <ul>
+              <li>FAT procedure development</li>
+              <li>Test execution and evidence capture</li>
+              <li>Defect management and resolution</li>
+            </ul>
+          </div>
+          <div class="subgroup">
+            <h4>Commissioning &amp; SAT</h4>
+            <ul>
+              <li>On-site installation and network integration</li>
+              <li>SAT planning and execution</li>
+              <li>Handover documentation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="chapter reveal">
+      <div class="chapter-meta"><div class="chapter-num">06</div></div>
+      <div class="chapter-body">
+        <h3>Operational Handover &amp; Support</h3>
+        <p class="lede">Ensuring systems are ready for long-term operation, with the evidence to prove it.</p>
+        <div class="subgroup-grid">
+          <div class="subgroup">
+            <h4>Documentation</h4>
+            <ul>
+              <li>As-built documentation</li>
+              <li>Configuration records</li>
+              <li>Risk and compliance evidence packs</li>
+            </ul>
+          </div>
+          <div class="subgroup">
+            <h4>Training</h4>
+            <ul>
+              <li>Operator training</li>
+              <li>Maintenance team training</li>
+              <li>Security operations training</li>
+            </ul>
+          </div>
+          <div class="subgroup">
+            <h4>Review</h4>
+            <ul>
+              <li>Performance evaluation</li>
+              <li>Lessons learned</li>
+              <li>Ongoing assurance planning</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="chapter reveal">
+      <div class="chapter-meta"><div class="chapter-num">07</div></div>
+      <div class="chapter-body">
+        <h3>Ongoing Assurance &amp; Lifecycle Management</h3>
+        <p class="lede">Keeping systems compliant, secure and aligned with evolving threats.</p>
+        <div class="subgroup-grid">
+          <div class="subgroup">
+            <h4>Periodic reviews</h4>
+            <ul>
+              <li>Annual or bi-annual posture reviews</li>
+              <li>Architecture drift detection</li>
+              <li>Configuration compliance checks</li>
+            </ul>
+          </div>
+          <div class="subgroup">
+            <h4>Continuous improvement</h4>
+            <ul>
+              <li>Roadmap updates</li>
+              <li>Tooling optimisation</li>
+              <li>Patch and vulnerability strategy</li>
+            </ul>
+          </div>
+          <div class="subgroup">
+            <h4>Regulatory alignment</h4>
+            <ul>
+              <li>CAF updates</li>
+              <li>Network and information systems (OT) alignment</li>
+              <li>IEC 62443 lifecycle support</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STANDARDS MARQUEE -->
+<div class="marquee-band">
+  <div class="marquee-track">
+    <div class="marquee-item">IEC 62443</div><div class="marquee-item">IEC 61511</div><div class="marquee-item">IEC 61508</div><div class="marquee-item">DSEAR</div><div class="marquee-item">ATEX / IECEx</div><div class="marquee-item">Compex</div><div class="marquee-item">CAF</div><div class="marquee-item">NCSC OT</div><div class="marquee-item">HSE OG86</div><div class="marquee-item">ISO 27001</div><div class="marquee-item">NIST SP 800-82</div>
+    <div class="marquee-item">IEC 62443</div><div class="marquee-item">IEC 61511</div><div class="marquee-item">IEC 61508</div><div class="marquee-item">DSEAR</div><div class="marquee-item">ATEX / IECEx</div><div class="marquee-item">Compex</div><div class="marquee-item">CAF</div><div class="marquee-item">NCSC OT</div><div class="marquee-item">HSE OG86</div><div class="marquee-item">ISO 27001</div><div class="marquee-item">NIST SP 800-82</div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">WHY US</div>
+      <h2>Six reasons UK asset owners choose a single accountable partner.</h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-cell"><div class="why-num">01</div><h3>Independent</h3><p>No reseller margins, no integrator incentives — advice you can act on with confidence.</p></div>
+      <div class="why-cell"><div class="why-num">02</div><h3>Technically credible</h3><p>Engineers who have designed, built and commissioned real control systems. Security is embedded, not bolted on.</p></div>
+      <div class="why-cell"><div class="why-num">03</div><h3>Lifecycle-capable</h3><p>One accountable partner from first principles through FAT, SAT, handover and ongoing assurance.</p></div>
+      <div class="why-cell"><div class="why-num">04</div><h3>Standards-aligned</h3><p>IEC 62443, IEC 61511, IEC 61508, DSEAR, CAF — referenced, mapped and defensible under audit.</p></div>
+      <div class="why-cell"><div class="why-num">05</div><h3>Evidence-led</h3><p>The right technology for the estate, identified on evidence — always with the operator's interests first.</p></div>
+      <div class="why-cell"><div class="why-num">06</div><h3>Engineering-first</h3><p>Control systems are a discipline before they are a threat surface. Judgement first, tooling second.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+      <div class="contact-globe" aria-hidden="true">
+    <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.9">
+        <circle cx="324.8" cy="57.0" r="1.5" fill="var(--line)"/>
+        <circle cx="318.4" cy="57.0" r="1.5" fill="var(--line)"/>
+        <circle cx="300.4" cy="57.0" r="1.5" fill="var(--line)"/>
+        <circle cx="274.4" cy="57.0" r="1.5" fill="var(--line)"/>
+        <circle cx="245.6" cy="57.0" r="1.5" fill="var(--line)"/>
+        <circle cx="219.6" cy="57.0" r="1.5" fill="var(--line)"/>
+        <circle cx="201.6" cy="57.0" r="1.5" fill="var(--line)"/>
+        <circle cx="195.2" cy="57.0" r="1.5" fill="var(--line)"/>
+        <circle cx="201.6" cy="57.0" r="1.5" fill="var(--line)"/>
+        <circle cx="219.6" cy="57.0" r="1.5" fill="var(--line)"/>
+        <circle cx="245.6" cy="57.0" r="1.5" fill="var(--line)"/>
+        <circle cx="274.4" cy="57.0" r="1.5" fill="var(--line)"/>
+        <circle cx="300.4" cy="57.0" r="1.5" fill="var(--line)"/>
+        <circle cx="318.4" cy="57.0" r="1.5" fill="var(--line)"/>
+        <circle cx="384.3" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="381.0" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="371.1" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="355.3" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="334.3" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="309.3" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="281.6" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="252.8" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="224.3" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="197.8" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="174.7" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="156.1" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="143.2" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="136.5" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="136.5" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="143.2" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="156.1" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="174.7" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="197.8" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="224.3" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="252.8" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="281.6" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="309.3" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="334.3" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="355.3" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="371.1" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="381.0" cy="82.0" r="1.5" fill="var(--line)"/>
+        <circle cx="433.8" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="431.6" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="424.9" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="413.9" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="399.0" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="380.4" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="358.7" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="334.5" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="308.4" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="281.0" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="253.0" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="225.2" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="198.4" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="173.1" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="150.1" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="129.9" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="113.1" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="100.1" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="91.2" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="86.7" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="86.7" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="91.2" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="100.1" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="113.1" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="129.9" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="150.1" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="173.1" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="198.4" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="225.2" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="253.0" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="281.0" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="308.4" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="334.5" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="358.7" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="380.4" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="399.0" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="413.9" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="424.9" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="431.6" cy="121.4" r="1.5" fill="var(--line)"/>
+        <circle cx="469.2" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="467.3" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="461.5" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="451.9" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="438.8" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="422.3" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="402.8" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="380.7" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="356.3" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="330.1" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="302.6" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="274.3" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="245.7" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="217.4" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="189.9" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="163.7" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="139.3" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="117.2" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="97.7" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="81.2" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="68.1" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="58.5" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="52.7" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="50.8" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="52.7" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="58.5" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="68.1" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="81.2" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="97.7" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="117.2" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="139.3" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="163.7" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="189.9" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="217.4" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="245.7" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="274.3" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="302.6" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="330.1" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="356.3" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="380.7" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="402.8" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="422.3" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="438.8" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="451.9" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="461.5" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="467.3" cy="172.1" r="1.5" fill="var(--line)"/>
+        <circle cx="487.7" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="485.9" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="480.8" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="472.3" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="460.6" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="445.8" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="428.2" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="408.1" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="385.8" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="361.5" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="335.7" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="308.7" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="281.0" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="253.0" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="225.1" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="197.7" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="171.3" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="146.2" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="122.8" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="101.5" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="82.6" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="66.4" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="53.2" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="43.1" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="36.2" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="32.8" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="32.8" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="36.2" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="43.1" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="53.2" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="66.4" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="82.6" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="101.5" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="122.8" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="146.2" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="171.3" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="197.7" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="225.1" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="253.0" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="281.0" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="308.7" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="335.7" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="361.5" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="385.8" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="408.1" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="428.2" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="445.8" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="460.6" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="472.3" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="480.8" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="485.9" cy="229.9" r="1.5" fill="var(--line)"/>
+        <circle cx="487.7" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="485.9" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="480.8" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="472.3" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="460.6" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="445.8" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="428.2" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="408.1" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="385.8" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="361.5" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="335.7" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="308.7" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="281.0" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="253.0" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="225.1" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="197.7" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="171.3" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="146.2" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="122.8" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="101.5" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="82.6" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="66.4" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="53.2" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="43.1" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="36.2" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="32.8" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="32.8" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="36.2" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="43.1" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="53.2" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="66.4" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="82.6" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="101.5" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="122.8" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="146.2" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="171.3" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="197.7" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="225.1" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="253.0" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="281.0" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="308.7" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="335.7" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="361.5" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="385.8" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="408.1" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="428.2" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="445.8" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="460.6" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="472.3" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="480.8" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="485.9" cy="290.1" r="1.5" fill="var(--line)"/>
+        <circle cx="469.2" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="467.3" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="461.5" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="451.9" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="438.8" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="422.3" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="402.8" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="380.7" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="356.3" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="330.1" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="302.6" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="274.3" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="245.7" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="217.4" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="189.9" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="163.7" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="139.3" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="117.2" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="97.7" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="81.2" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="68.1" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="58.5" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="52.7" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="50.8" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="52.7" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="58.5" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="68.1" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="81.2" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="97.7" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="117.2" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="139.3" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="163.7" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="189.9" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="217.4" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="245.7" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="274.3" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="302.6" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="330.1" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="356.3" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="380.7" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="402.8" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="422.3" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="438.8" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="451.9" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="461.5" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="467.3" cy="347.9" r="1.5" fill="var(--line)"/>
+        <circle cx="433.8" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="431.6" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="424.9" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="413.9" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="399.0" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="380.4" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="358.7" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="334.5" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="308.4" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="281.0" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="253.0" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="225.2" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="198.4" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="173.1" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="150.1" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="129.9" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="113.1" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="100.1" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="91.2" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="86.7" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="86.7" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="91.2" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="100.1" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="113.1" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="129.9" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="150.1" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="173.1" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="198.4" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="225.2" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="253.0" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="281.0" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="308.4" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="334.5" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="358.7" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="380.4" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="399.0" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="413.9" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="424.9" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="431.6" cy="398.6" r="1.5" fill="var(--line)"/>
+        <circle cx="384.3" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="381.0" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="371.1" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="355.3" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="334.3" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="309.3" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="281.6" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="252.8" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="224.3" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="197.8" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="174.7" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="156.1" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="143.2" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="136.5" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="136.5" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="143.2" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="156.1" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="174.7" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="197.8" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="224.3" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="252.8" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="281.6" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="309.3" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="334.3" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="355.3" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="371.1" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="381.0" cy="438.0" r="1.5" fill="var(--line)"/>
+        <circle cx="324.8" cy="463.0" r="1.5" fill="var(--line)"/>
+        <circle cx="318.4" cy="463.0" r="1.5" fill="var(--line)"/>
+        <circle cx="300.4" cy="463.0" r="1.5" fill="var(--line)"/>
+        <circle cx="274.4" cy="463.0" r="1.5" fill="var(--line)"/>
+        <circle cx="245.6" cy="463.0" r="1.5" fill="var(--line)"/>
+        <circle cx="219.6" cy="463.0" r="1.5" fill="var(--line)"/>
+        <circle cx="201.6" cy="463.0" r="1.5" fill="var(--line)"/>
+        <circle cx="195.2" cy="463.0" r="1.5" fill="var(--line)"/>
+        <circle cx="201.6" cy="463.0" r="1.5" fill="var(--line)"/>
+        <circle cx="219.6" cy="463.0" r="1.5" fill="var(--line)"/>
+        <circle cx="245.6" cy="463.0" r="1.5" fill="var(--line)"/>
+        <circle cx="274.4" cy="463.0" r="1.5" fill="var(--line)"/>
+        <circle cx="300.4" cy="463.0" r="1.5" fill="var(--line)"/>
+        <circle cx="318.4" cy="463.0" r="1.5" fill="var(--line)"/>
+      </g>
+      <path d="M330,300 Q337,229 290,175" fill="none" stroke="var(--navy)" stroke-width="1.2" opacity="0.55"/>
+        <path d="M290,175 Q326,162 310,128" fill="none" stroke="var(--navy)" stroke-width="1.2" opacity="0.55"/>
+        <path d="M330,300 Q264,280 205,315" fill="none" stroke="var(--navy)" stroke-width="1.2" opacity="0.55"/>
+      <circle cx="330" cy="300" r="3.5" fill="var(--red)"/>
+        <circle cx="290" cy="175" r="3.5" fill="var(--red)"/>
+        <circle cx="205" cy="315" r="3.5" fill="var(--red)"/>
+        <circle cx="310" cy="128" r="3.5" fill="var(--red)"/>
+      <text x="338" y="304" font-family="var(--font-mono)" font-size="10" letter-spacing="1" fill="var(--grey-light)">LONDON</text>
+        <text x="298" y="179" font-family="var(--font-mono)" font-size="10" letter-spacing="1" fill="var(--grey-light)">EDINBURGH</text>
+        <text x="213" y="319" font-family="var(--font-mono)" font-size="10" letter-spacing="1" fill="var(--grey-light)">CARDIFF</text>
+        <text x="318" y="132" font-family="var(--font-mono)" font-size="10" letter-spacing="1" fill="var(--grey-light)">ABERDEEN</text>
+    </svg>
+  </div>
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">CONTACT</div>
+      <h2 style="margin-top:14px;">Ready to close the loop?</h2>
+      <p>Whether you're preparing for a CAF assessment, submitting a design pack for approval, or strengthening network and information systems compliance in OT — Core Assure will meet you at the stage you're in.</p>
+      <div class="contact-detail"><span class="k">Direct</span><a href="mailto:info@coreassure.co.uk">info@coreassure.co.uk</a></div>
+      <div class="contact-detail"><span class="k">Location</span>United Kingdom</div>
+      <div class="contact-detail"><span class="k">Response time</span>Typically within one working day</div>
+    </div>
+    <form class="enquiry reveal" id="enquiryForm">
+      <div class="eyebrow" style="margin-bottom:20px;">FORM 01 / ENQUIRY — CONFIDENTIAL</div>
+      <div class="form-row">
+        <div class="field"><label for="name">Name *</label><input type="text" id="name" name="name" required></div>
+        <div class="field"><label for="email">Email *</label><input type="email" id="email" name="email" required></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="org">Organisation</label><input type="text" id="org" name="organisation"></div>
+        <div class="field"><label for="role">Role</label><input type="text" id="role" name="role"></div>
+      </div>
+      <div class="field">
+        <label for="msg">What are you working on? *</label>
+        <textarea id="msg" name="message" required></textarea>
+      </div>
+      <input type="hidden" name="access_key" value="acf37c26-cd4e-4eb4-95f2-69b896ba489a">
+      <input type="checkbox" name="botcheck" style="display:none">
+      <div class="form-foot">
+        <span class="form-note">Encrypted in transit · No marketing lists</span>
+        <button type="submit" class="submit-btn">Send enquiry →</button>
+      </div>
+      <div class="form-status" id="formStatus"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg viewBox="0 0 400 480" width="26" height="31" aria-hidden="true">
+          <path d="M 40 40 L 192 40 L 200 56 L 208 40 L 360 40 Q 362 70 360 110 L 360 280 Q 360 360 310 410 Q 260 450 200 462 Q 140 450 90 410 Q 40 360 40 280 L 40 110 Q 38 70 40 40 Z" fill="#1C3A6B"/>
+          <path d="M 60 58 L 188 58 L 200 82 L 212 58 L 340 58 Q 342 84 340 116 L 340 278 Q 340 348 296 392 Q 250 428 200 440 Q 150 428 104 392 Q 60 348 60 278 L 60 116 Q 58 84 60 58 Z" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+          <text x="200" y="240" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="120" letter-spacing="2" text-anchor="middle" fill="#FFFFFF">CA</text>
+          <rect x="82" y="266" width="236" height="50" fill="#C0392B"/>
+          <text x="200" y="301" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="28" letter-spacing="3" text-anchor="middle" fill="#FFFFFF">ENGINEERING</text>
+        </svg>
+        <span>Core Assure Engineering</span>
+      </div>
+      <div class="footer-doc-block">
+        <div><strong>Document</strong>CAE-WEB-001</div>
+        <div><strong>Revision</strong>P02</div>
+        <div><strong>Status</strong>Live</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Core Assure Engineering · United Kingdom</span>
+      <span>info@coreassure.co.uk</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const drawer = document.getElementById('mobileDrawer');
+  const drawerClose = document.getElementById('drawerClose');
+  navToggle.addEventListener('click', () => drawer.classList.add('open'));
+  drawerClose.addEventListener('click', () => drawer.classList.remove('open'));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+  // Scroll reveal — progressive enhancement only. Elements are visible by
+  // default in CSS; only opt them into the fade-in if IntersectionObserver
+  // exists and prefers-reduced-motion isn't set, so nothing depends on JS
+  // to become visible.
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const revealEls = document.querySelectorAll('.reveal');
+    revealEls.forEach(el => el.classList.add('pending'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  // Enquiry form -> Web3Forms
+  const form = document.getElementById('enquiryForm');
+  const statusEl = document.getElementById('formStatus');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const data = await res.json();
+      if (data.success) {
+        statusEl.textContent = 'Enquiry sent — thank you. We\'ll be in touch within one working day.';
+        statusEl.className = 'form-status ok';
+        form.reset();
+      } else {
+        throw new Error(data.message || 'Something went wrong');
+      }
+    } catch (err) {
+      statusEl.textContent = 'Could not send — please email info@coreassure.co.uk directly.';
+      statusEl.className = 'form-status err';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Send enquiry →';
+    }
+  });
+</script>
+
+</body>
+</html>
