@@ -225,7 +225,7 @@
 
   .chapter { display: grid; grid-template-columns: 200px 1fr; gap: 36px; padding: 40px 0; border-bottom: 1px solid var(--line); }
   .chapter:last-child { border-bottom: none; }
-  @media (max-width: 780px) { .chapter { grid-template-columns: 1fr; gap: 16px; } }
+  @media (max-width: 780px) { .chapter { grid-template-columns: 1fr; gap: 16px; } .chapter-meta { position: static; } }
   .chapter-meta { position: sticky; top: 90px; align-self: start; }
   .chapter-num { font-family: var(--font-mono); font-size: 34px; color: var(--line); font-weight: 600; line-height: 1; }
   .chapter-flag {
@@ -496,6 +496,7 @@
         <h3>Design</h3>
         <p class="desc">Control system and instrumentation design, with security embedded from the earliest stages.</p>
         <ul>
+          <li>Process instrumentation — flow, pressure, temperature, level, analytical</li>
           <li>I/O schedules, telemetry, data loggers, SCADA/RTU</li>
           <li>Hazardous area engineering</li>
           <li>OT network segmentation and DMZ design</li>
@@ -507,6 +508,7 @@
         <h3>Approve &amp; Appraise</h3>
         <p class="desc">Independent review and sign-off of instrumentation, control and OT system designs against the standards that matter.</p>
         <ul>
+          <li>Independent instrumentation and functional safety appraisal</li>
           <li>Design challenge and validation</li>
           <li>Risk-based recommendations</li>
           <li>Architecture robustness assessment</li>
@@ -559,6 +561,15 @@
         <p class="lede">Ground-up design for the instrumentation, control and telemetry systems that keep gas, water and electricity flowing.</p>
         <div class="subgroup-grid">
           <div class="subgroup">
+            <h4>Process instrumentation</h4>
+            <ul>
+              <li>Flow, pressure, temperature and level measurement</li>
+              <li>Analytical instrumentation</li>
+              <li>Equipment health and condition monitoring</li>
+              <li>Intrinsically safe and non-intrinsically safe instrumentation</li>
+            </ul>
+          </div>
+          <div class="subgroup">
             <h4>Design pack production</h4>
             <ul>
               <li>Data logger, RTU and telemetry replacement design</li>
@@ -582,6 +593,7 @@
             <ul>
               <li>SIL determination and verification</li>
               <li>Safety instrumented function design</li>
+              <li>Functional Safety Assessments (FSA1–FSA5) across the safety lifecycle</li>
               <li>Functional safety management planning</li>
             </ul>
           </div>
@@ -607,6 +619,15 @@
             </ul>
           </div>
           <div class="subgroup">
+            <h4>Instrumentation &amp; functional safety appraisal</h4>
+            <ul>
+              <li>Independent appraisal of process instrumentation — flow, pressure, temperature, level, analytical</li>
+              <li>Intrinsically safe and non-intrinsically safe circuit verification</li>
+              <li>Compex inspections and audits</li>
+              <li>Functional Safety Assessments (FSA1–FSA5)</li>
+            </ul>
+          </div>
+          <div class="subgroup">
             <h4>OT / ICS risk assessment</h4>
             <ul>
               <li>OT-specific threat modelling</li>
@@ -623,6 +644,7 @@
             </ul>
           </div>
         </div>
+        <div class="chapter-badges"><span class="badge-sm">IEC 61511</span><span class="badge-sm">Compex</span><span class="badge-sm">FSA1–5</span><span class="badge-sm">IEC 62443</span><span class="badge-sm">CAF</span></div>
       </div>
     </div>
 
